@@ -18,7 +18,8 @@ Based on the original after 2.1.0, with its spell additions up to [#11](https://
 
 - Eight spells were listed twice with different types. Only the last entry counted, so the earlier one is removed and the names are corrected.
 - 69133 shows as a silence, not a stun.
+- The comments of 49704 and 52883 now say Entangling Roots and Frost Nova. Comments only label the entries, so what shows in the game does not change.
 
 ### Tests
 
-- CI runs luacheck and a test that loads the spell list: no spell may be listed twice in the same table, every type must be one the addon can show, and every lockout must last more than 0 seconds.
+- CI runs luacheck and a test that loads the spell list: no spell may be listed twice in the same table, every type must be one the addon can show, and every lockout must last more than 0 seconds. A release runs the same checks before it builds the zip.
