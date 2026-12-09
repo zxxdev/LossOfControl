@@ -1,0 +1,69 @@
+name: Release
+
+# Pushing a tag such as v2.1.0-fork.1 builds the zip players copy into
+# Interface/AddOns and publishes it as a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  ADDON: LossOfControl
+
+jobs:
+  release:
+    name: Build the zip and publish the release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # to create the release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the whole history, to check the tag is on master
+
+      - name: Check that the tag is on master
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/master
+
+      - name: Check that the tag matches the version in the .toc
+        run: |
+          version=$(sed -n 's/^## Version: *//p' "$ADDON.toc" | tr -d '\r')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "The tag is $GITHUB_REF_NAME but $ADDON.toc says $version." >&2
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build the zip
+        run: |
+          # The addon folder as the game loads it, plus the license, the
+          # README (which credits the original author) and the changelog.
+          # Tests and CI files stay out.
+          target="dist/$ADDON"
+          mkdir -p "$target"
+          cp -r Core Modules Resources Shared "$ADDON.toc" "$target/"
+          cp LICENSE README.md CHANGELOG.md "$target/"
+          (cd dist && zip -qr "$ADDON-$VERSION.zip" "$ADDON")
+          unzip -l "dist/$ADDON-$VERSION.zip"
+
+      - name: Take this version's notes from the changelog
+        run: |
+          # The section whose heading is exactly this version: "## 1.0.0" or
+          # "## 1.0.0 (date)", never "## 1.0.0-rc" or "## 1.0.01".
+          awk -v version="$VERSION" '
+            BEGIN { gsub(/\./, "\\.", version) }
+            $0 ~ ("^## " version "( |$)") { found = 1; next }
+            /^## / { found = 0 }
+            found
+          ' CHANGELOG.md > notes.md
+          test -s notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/$ADDON-$VERSION.zip" \
+            --title "Loss of Control $VERSION" --notes-file notes.md --verify-tag
