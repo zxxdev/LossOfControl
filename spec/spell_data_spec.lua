@@ -42,6 +42,27 @@ describe("the spell list", function()
         assert.is_table(data.PRIORITY)
     end)
 
+    it("reads every spell from the text", function()
+        -- If the text reader missed entries (two on one line, a table header
+        -- written another way), the duplicate check below would pass blind.
+        -- So the different IDs it reads must match the keys Lua loaded.
+        local tables = entriesByTable()
+        for _, name in ipairs({ "AURA_CC", "INTERRUPT_LOCKOUT" }) do
+            local fromText = {}
+            for _, id in ipairs(tables[name] or {}) do
+                fromText[id] = true
+            end
+            local missed = {}
+            for id in pairs(data[name]) do
+                if not fromText[id] then
+                    table.insert(missed, id)
+                end
+            end
+            table.sort(missed)
+            assert.are.same({}, missed, name .. ": the text reader missed these spells")
+        end
+    end)
+
     it("lists no spell twice in the same table", function()
         local tables = entriesByTable()
         assert.is_table(tables.AURA_CC)

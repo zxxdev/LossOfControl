@@ -28,6 +28,25 @@ jobs:
       - name: Check that the tag is on master
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/master
 
+      # The same checks as CI, so a tag on a commit with a broken spell list
+      # never becomes a release.
+      - name: Install Lua 5.1 and LuaRocks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.1 liblua5.1-0-dev luarocks
+
+      - name: Install pinned tools
+        run: |
+          luarocks install --local busted 2.3.0-1
+          luarocks install --local luacheck 1.2.0-1
+          echo "$HOME/.luarocks/bin" >> "$GITHUB_PATH"
+
+      - name: Lint
+        run: luacheck .
+
+      - name: Test
+        run: busted
+
       - name: Check that the tag matches the version in the .toc
         run: |
           version=$(sed -n 's/^## Version: *//p' "$ADDON.toc" | tr -d '\r')
