@@ -1,7 +1,8 @@
 ## Interface: 30300, 11508, 11507, 20505, 30405, 38000, 40402, 50503, 50502, 120000, 120001
 ## Title: |cffff8000Loss of Control|r
 ## Author: s0high
-## Version: 2.1.0
+## X-Part-Of: Zxx
+## Version: 2.1.0-fork.1
 ## X-Website: https://github.com/s0h2x/LossOfControl
 ## X-Category: Combat, Buffs & Debuffs
 ## X-License: GPLv3
