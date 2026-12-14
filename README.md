@@ -1,15 +1,14 @@
 # Loss of Control
 
-> **This is an unofficial fork.** Loss of Control is made by [s0high](https://github.com/s0h2x/LossOfControl), and the addon is theirs. This fork adds the WotLK 3.3.5a spells the original list is missing, so more crowd control effects show up. Report problems with this fork [here](https://github.com/zxxdev/LossOfControl/issues), not to the original author.
+> **This is an unofficial fork, for World of Warcraft 3.3.5a (Wrath of the Lich King, build 12340).** Loss of Control is made by [s0high](https://github.com/s0h2x/LossOfControl), and the addon is theirs. This fork adds the 3.3.5a crowd control spells the original list is missing, so more of them show up. Report problems with this fork [here](https://github.com/zxxdev/LossOfControl/issues), not to the original author.
 >
-> What it changes, in short (all of it in [CHANGELOG.md](CHANGELOG.md)):
+> What it adds (all of it in [CHANGELOG.md](CHANGELOG.md)):
 >
-> - Every rank of Kick, Pummel, Shield Bash, Spell Lock, Death Coil, Counterattack and Gouge. The game reports the rank that was cast, so a list with only rank 1 misses the rest.
-> - Engineering bombs and grenades, Nether Shock, Turn Evil, Riposte, the Unstable Affliction silence and more, checked against other WotLK crowd control lists.
-> - Eight spells that were listed twice with different types are fixed.
-> - A test in CI checks that no spell is listed twice and that every type is one the addon knows.
+> - Every rank of Kick, Pummel, Shield Bash, Spell Lock, Death Coil, Counterattack and Gouge. Before, only the first rank showed.
+> - Engineering bombs and grenades, Nether Shock, Turn Evil, Riposte, the Unstable Affliction silence and more.
+> - Eight spells that could show as the wrong kind of effect are fixed.
 >
-> Download this fork from its [releases](https://github.com/zxxdev/LossOfControl/releases/latest). Like the original, it is licensed under GPLv3.
+> Download this fork from its [releases](https://github.com/zxxdev/LossOfControl/releases/latest): the download links further down are the original's. Like the original, it is licensed under GPLv3.
 
 ![Loss of Control Preview](https://github.com/user-attachments/assets/136f150e-c85c-495e-bb9a-995ee2331551)
 <!-- Badges Block -->
